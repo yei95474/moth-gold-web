@@ -1,1 +1,1 @@
-Front-end web application containing the regulatory compliance for Moth Gold.
+Front-end web application containing the regulatory compliance pages for SaBai.

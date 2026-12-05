@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "corepack yarn install --immutable",
+  "buildCommand": "corepack yarn generate",
+  "outputDirectory": ".output/public"
+}

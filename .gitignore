@@ -1,0 +1,10 @@
+.nuxt
+.output
+dist
+node_modules
+.env
+.env.*
+!.env.example
+coverage
+.yarn/install-state.gz
+*.log
