@@ -35,6 +35,9 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/tokens.css', '~/assets/css/main.css'],
   runtimeConfig: {
+    CODE_NAME_WEB_PROXY_KEY: process.env.CODE_NAME_WEB_PROXY_KEY || '',
+    CODE_NAME_API_PROXY_KEY: process.env.CODE_NAME_API_PROXY_KEY || '',
+    CODE_NAME_API_BASE: process.env.CODE_NAME_API_BASE || 'http://127.0.0.1:5000',
     public: {
       appName,
       appUrl,
