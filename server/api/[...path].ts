@@ -6,6 +6,10 @@ const allowedRoutes: Record<string, string[]> = {
   'requests': ['GET'],
   'offers/batch': ['POST'],
   'requests/batch': ['POST'],
+  'policies/privacy_notice': ['GET'],
+  'policies/community_rules': ['GET'],
+  'policies/terms': ['GET'],
+  'policies/support_contact': ['GET'],
   'sync/offer': ['GET'],
   'sync/request': ['GET'],
 }
