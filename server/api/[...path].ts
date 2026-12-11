@@ -6,6 +6,8 @@ const allowedRoutes: Record<string, string[]> = {
   'requests': ['GET'],
   'offers/batch': ['POST'],
   'requests/batch': ['POST'],
+  'sync/offer': ['GET'],
+  'sync/request': ['GET'],
 }
 
 const hopByHopHeaders = new Set([
@@ -41,7 +43,7 @@ export default defineEventHandler(async (event) => {
   for (const [name, value] of Object.entries(incomingHeaders)) {
     const lower = name.toLowerCase()
     if (value && !hopByHopHeaders.has(lower) && lower !== 'origin' && lower !== 'host' &&
-        lower !== 'x-code-name-web-proxy-key' && lower !== 'x-forwarded-for') {
+        lower !== 'x-code-name-web-proxy-key' && lower !== 'x-code-name-api-proxy-key' && lower !== 'x-forwarded-for') {
       headers.set(name, Array.isArray(value) ? value.join(', ') : value)
     }
   }
