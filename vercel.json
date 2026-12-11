@@ -1,6 +1,5 @@
 {
-  "framework": null,
+  "framework": "nuxtjs",
   "installCommand": "corepack yarn install --immutable",
-  "buildCommand": "corepack yarn generate",
-  "outputDirectory": ".output/public"
+  "buildCommand": "corepack yarn build"
 }

@@ -2,9 +2,7 @@
 
 Public Nuxt site for SaBai policies and account-deletion contact (repository:
 `moth-gold-web`). The legal pages intentionally work without authentication and
-are prerendered as static HTML. There are no Nuxt server routes in this app;
-keep any future route small and comfortably below Vercel Hobby's 10-second
-function limit.
+are prerendered as static HTML. The Nitro server hosts the allowlisted API proxy.
 
 ## Runtime and package manager
 
@@ -45,14 +43,16 @@ corepack yarn build
 corepack yarn generate
 ```
 
-Vercel uses `corepack yarn generate` and publishes `.output/public`. Prerendered
+Vercel runs `corepack yarn build` with the Nuxt framework preset. The Nitro output includes the API proxy and the prerendered HTML. Prerendered
 routes: `/`, `/privacy`, `/terms`, `/cookies`, and `/data-deletion`. Both
 `build` and `generate` run `node scripts/verify-output.mjs` at the end to verify
 every prerendered route includes `<html lang="en">`, `<header>`,
 `<main id="main-content">`, `<footer>`, the four footer links, the Manage cookies
 button, and (on `/data-deletion`) a `mailto:` link. Do not add a database call
 or other slow work to static generation. If a server function is introduced, it
-must have a bounded workload and finish well within 10 seconds.
+must have a bounded workload. The proxy allows six seconds for upstream requests.
+
+Set CODE_NAME_API_BASE, CODE_NAME_WEB_PROXY_KEY, and CODE_NAME_API_PROXY_KEY in the server runtime environment. Android guest search calls the existing GET /api/offers route and sends no proxy credentials.
 
 ## Design tokens
 
