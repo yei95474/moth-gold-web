@@ -10,8 +10,8 @@ const allowedRoutes: Record<string, string[]> = {
   'policies/community_rules': ['GET'],
   'policies/terms': ['GET'],
   'policies/support_contact': ['GET'],
-  'sync/offer': ['GET'],
-  'sync/request': ['GET'],
+  'sync/offer': ['GET', 'POST'],
+  'sync/request': ['GET', 'POST'],
 }
 
 const hopByHopHeaders = new Set([
