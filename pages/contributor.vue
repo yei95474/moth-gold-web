@@ -111,6 +111,14 @@ function signIn() {
       await restoreSession(auth)
       return
     }
+    const settings = await $fetch<{ external?: { google?: boolean } }>(
+      new URL('/auth/v1/settings', config.public.supabaseUrl).href,
+      { headers: { apikey: config.public.supabasePublishableKey }, timeout: 5000, retry: 0 },
+    )
+    if (!settings.external?.google) {
+      notice.value = 'Google sign-in is currently unavailable. Please try again later.'
+      return
+    }
     const { error } = await auth.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: new URL('/contributor', window.location.origin).href },
