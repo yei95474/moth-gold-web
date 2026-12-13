@@ -46,8 +46,8 @@ export function createPolicyPages(
         {
           heading: 'What is live today and what is planned',
           paragraphs: [
-            'This public website serves static pages and writes only the two browser storage keys listed below. It does not currently offer web sign-in, marketplace browsing or posting, an automated deletion-request form, analytics, advertising, or payment processing.',
-            'The backend service currently supports public browsing of active offers, reading open requests, and creating offers or requests for verified contributor accounts. Contributor sign-in currently uses temporary server-issued access rather than Google Sign-In. Most other marketplace workflows described in our product design—including Google Sign-In, photo uploads, private messaging, exchange confirmations, reviews, safety reports, moderation tools, and automated account deletion—are planned and not yet implemented.',
+            'The public website provides policies and support information. Where contributor sign-in is enabled, approved contributors can read and maintain their own existing offers and requests. The website does not provide an automated deletion-request form, analytics, advertising, or payment processing.',
+            'The backend also supports public browsing of active offers. The protected preview supports listing photos, private messaging, exchange confirmations, reviews, safety reports, moderation and account-deletion requests. These features are not available on the public website.',
           ],
         },
         {
@@ -57,11 +57,11 @@ export function createPolicyPages(
           ],
           bullets: [
             'Account profiles and access: a public display name, assigned pilot area, account role, account status, and eligibility verification state. In our design, email addresses, phone numbers, exact locations, and live location are never part of public profiles.',
-            'Sign-in details: a planned Google Sign-In account identifier, private email address, and email verification time. Google Sign-In is planned but not yet connected.',
+            'Sign-in details: where Google sign-in is enabled, Supabase Auth handles the Google identity and session. The backend matches the Google account identifier to an approved marketplace account. The Google identifier and email address are not shown on public profiles.',
             'Policy and consent records: records showing when a member accepted the terms and community rules, and any optional personal-data consent choices.',
             'Community configuration and operations: pilot area details, listing categories, operational settings (such as listing expiry), staff role assignments, backup check records, and account-deletion request tracking.',
             'Offers and requests: listing type (good or service), title, description, optional price and currency, status, publication and expiry dates, and replies linking an active offer to an open request.',
-            'Listing photos: planned photo file references, captions, file type, and file size. Photo uploads are not yet implemented.',
+            'Listing photos: planned photo file references, captions, file type, and file size. The protected preview stores uploaded photos in a private bucket.',
             'Conversations, exchanges, and reviews: private text messages between offer participants, read and edit timestamps, exchange status and confirmations, and star ratings with optional short reviews after an exchange completes.',
             'Safety and moderation: reports about accounts or content, moderation decisions with reasons and timestamps, and account-to-account blocks.',
           ],
@@ -76,20 +76,20 @@ export function createPolicyPages(
         },
         {
           heading: 'Browser storage keys',
-          paragraphs: ['This website does not store sign-in tokens or user profiles in your browser. Its complete browser storage inventory is:'],
+          paragraphs: ['Public preferences stay in local storage. When contributor sign-in is available, sign-in information stays in the current browser tab’s session storage.'],
           bullets: [
             'localStorage `mg.cookie-notice.dismissed` — set to `true` when you dismiss the one-time cookie notice or save preferences in Manage cookies.',
             'localStorage `mg.cookie-consent.v1` — JSON containing `necessary` (always `true`), `functional`, `analytics`, `marketing`, and `updatedAt` (ISO timestamp), written only when you save preferences in Manage cookies. This choice stays in your browser only; no `cookie_consent` database table or preference API exists yet.',
-            'No application-managed HTTP cookies, sessionStorage keys, IndexedDB databases, service-worker caches, or authentication browser-storage keys are currently used.',
+            'sessionStorage keys `sabai.contributor-auth` and `sabai.contributor-auth-code-verifier` — maintain the signed-in session and protect the Google sign-in redirect. The session data is cleared by signing out or ending the tab session.',
           ],
         },
         {
           heading: 'Third parties and disclosures',
           paragraphs: ['The service relies on or plans to connect with the following external providers:'],
           bullets: [
-            'Supabase — hosts the database used by the backend service and is planned to store listing photos when photo uploads are added.',
+            'Supabase — hosts the database and handles sessions where Google contributor sign-in is enabled. The protected preview uses Supabase Storage for listing photos.',
             'Vercel — hosts the web and backend deployments and may process standard hosting, request, and security logs under its own terms; exact log fields and retention still require confirmation before launch.',
-            'Google — planned as the future sign-in provider (Google Sign-In). Google Sign-In is not connected in the current website or backend.',
+            'Google — verifies identity when you choose Continue with Google where contributor sign-in is enabled.',
             `Your email provider — the deletion button opens a prefilled draft in your own email app. ${appName} does not send the email for you; your email provider handles the message when you choose to send it.`,
             `This website does not embed analytics trackers, advertising networks, social widgets, external fonts, or payment processors. Links to external sites are standard links and do not load third-party scripts inside ${appName} pages.`,
           ],
@@ -119,7 +119,7 @@ export function createPolicyPages(
         {
           heading: 'Acceptance and current service status',
           paragraphs: [
-            'By accessing this public website, you agree to these terms. Today, this website only publishes policy and support information and does not offer web sign-in, listings, messaging, or exchanges.',
+            'By accessing this public website, you agree to these terms. Public policies and support are available here. Where contributor sign-in is enabled, approved contributors can maintain their own existing listings.',
             'The planned marketplace will let eligible community members share offers, post requests, coordinate in private messages, and review completed exchanges. Final pilot eligibility rules are still to be confirmed.',
           ],
         },
@@ -180,7 +180,7 @@ export function createPolicyPages(
           bullets: [
             'localStorage key `mg.cookie-notice.dismissed` — stores `true` when you dismiss the one-time cookie notice or save preferences in Manage cookies. Dismissing the notice alone does not save optional cookie preferences.',
             'localStorage key `mg.cookie-consent.v1` — stores JSON with `necessary` (always `true`), `functional` (boolean), `analytics` (boolean), `marketing` (boolean), and `updatedAt` (ISO timestamp). Written only when you save preferences in Manage cookies.',
-            'No application-managed cookies, sessionStorage keys, IndexedDB databases, service-worker caches, or sign-in storage keys are currently used.',
+            'sessionStorage keys `sabai.contributor-auth` and `sabai.contributor-auth-code-verifier` — used when contributor sign-in is available to maintain the session and protect the sign-in redirect. These keys are required for sign-in and do not enable tracking.',
           ],
         },
         {
@@ -193,7 +193,7 @@ export function createPolicyPages(
         {
           heading: 'Third-party services',
           paragraphs: [
-            'No third-party cookie trackers or analytics tools are embedded in this website. Elsewhere in the service, Supabase provides database infrastructure for the backend, Vercel hosts the deployment, and Google is planned for future sign-in (not currently connected). Hosting providers may apply their own operational technologies under their terms. See the Privacy notice for full details.',
+            'No third-party cookie trackers or analytics tools are embedded in this website. Supabase provides database infrastructure and manages authentication where contributor sign-in is enabled. Google verifies identity on its sign-in page. Vercel hosts the website and API. See the Privacy notice for full details.',
             `If you have questions, contact ${contactEmail}.`,
           ],
         },
@@ -221,7 +221,7 @@ export function createPolicyPages(
         {
           heading: 'Verification, retention, and timing',
           paragraphs: [
-            'Our planned database design includes an account-deletion request record (tracking request source, status, review and processing steps, and target retention dates) as well as archive timestamps on deleted records. Those workflows are planned and not yet live in the current backend.',
+            'Our planned database design includes an account-deletion request record (tracking request source, status, review and processing steps, and target retention dates) as well as archive timestamps on deleted records. The protected preview supports this workflow. The public website still accepts requests by email.',
             'Before acting on a request, a support owner must verify that you own the account. Specific retention timeframes for accounts, messages, safety reports, and backups—and official response deadlines—have not yet been finalized, so we cannot promise immediate erasure or a fixed turnaround time today.',
             'Because the planned design uses archive markers to preserve sync consistency and audit history, deletion is not the same as immediate removal from all logs or backups. Any records that must be kept temporarily for safety, moderation, or legal compliance will be explained in the finalized policy before launch.',
           ],

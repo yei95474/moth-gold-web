@@ -38,8 +38,10 @@ describe('public legal pages', () => {
 
   it('distinguishes planned design from currently implemented backend behavior and lists third parties', () => {
     const privacyText = JSON.stringify(placeholderPages.privacy)
-    expect(privacyText).toContain('planned and not yet implemented')
-    expect(privacyText).toContain('Google Sign-In is planned but not yet connected')
+    expect(privacyText).toContain('The protected preview supports listing photos')
+    expect(privacyText).toContain('where Google sign-in is enabled')
+    expect(privacyText).toContain('approved marketplace account')
+    expect(privacyText).toContain('sabai.contributor-auth-code-verifier')
     expect(privacyText).toContain('Supabase')
     expect(privacyText).toContain('Vercel')
     expect(privacyText).toContain('Google')
