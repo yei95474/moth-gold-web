@@ -13,6 +13,7 @@ const site = useSiteDetails()
         </span>
         <span>{{ site.appName }}</span>
       </NuxtLink>
+      <NuxtLink class="button-secondary" to="/contributor">Contributor sign-in</NuxtLink>
     </nav>
   </header>
 </template>

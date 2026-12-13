@@ -34,6 +34,9 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/tokens.css', '~/assets/css/main.css'],
+  routeRules: {
+    '/contributor': { headers: { 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' } },
+  },
   runtimeConfig: {
     CODE_NAME_WEB_PROXY_KEY: '',
     CODE_NAME_API_PROXY_KEY: '',
@@ -43,6 +46,8 @@ export default defineNuxtConfig({
       appUrl,
       contactEmail,
       effectiveDate,
+      supabaseUrl: '',
+      supabasePublishableKey: '',
     },
   },
   nitro: {

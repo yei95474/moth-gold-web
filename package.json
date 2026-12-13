@@ -18,6 +18,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2",
     "nuxt": "^3.17.5"
   },
   "devDependencies": {
