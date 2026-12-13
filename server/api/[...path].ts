@@ -12,6 +12,12 @@ const allowedRoutes: Record<string, string[]> = {
   'policies/support_contact': ['GET'],
   'sync/offer': ['GET', 'POST'],
   'sync/request': ['GET', 'POST'],
+  'sync/conversation': ['GET'],
+  'sync/message': ['GET'],
+  'sync/exchange': ['GET'],
+  'sync/exchange_confirmation': ['GET'],
+  'sync/report': ['GET'],
+  'auth/contributor': ['GET'],
 }
 
 const hopByHopHeaders = new Set([
@@ -33,7 +39,27 @@ export default defineEventHandler(async (event) => {
   const apiProxyKey = process.env.MOTH_GOLD_API_PROXY_KEY ?? process.env.CODE_NAME_API_PROXY_KEY ?? config.CODE_NAME_API_PROXY_KEY
   const path = getRouterParam(event, 'path') || ''
   const method = event.node.req.method || 'GET'
-  if (!apiBase || !allowedRoutes[path]?.includes(method)) {
+  const acceptsPolicy = method === 'POST' && /^policies\/[0-9a-f-]{36}\/accept$/i.test(path)
+  const readsReviews = method === 'GET' && /^members\/[0-9a-f-]{36}\/reviews$/i.test(path)
+  const submitsReview = method === 'POST' && /^exchanges\/[0-9a-f-]{36}\/review$/i.test(path)
+  const renewsOffer = method === 'POST' && /^offers\/[0-9a-f-]{36}\/renew$/i.test(path)
+  const linksOffer = method === 'POST' && /^requests\/[0-9a-f-]{36}\/replies$/i.test(path)
+  const sendsMessage = method === 'POST' && /^conversations\/[0-9a-f-]{36}\/messages$/i.test(path)
+  const opensConversation = method === 'POST' && /^offers\/[0-9a-f-]{36}\/conversation$/i.test(path)
+  const marksMessageRead = method === 'POST' && /^messages\/[0-9a-f-]{36}\/read$/i.test(path)
+  const changesExchange = method === 'POST' && (
+    /^conversations\/[0-9a-f-]{36}\/exchanges$/i.test(path) ||
+    /^exchanges\/[0-9a-f-]{36}\/(confirm|cancel)$/i.test(path)
+  )
+  const operates = method === 'POST' && /^actions\/(block|unblock|report|claim|dismiss|remove|suspend|reinstate|category|expiry|role|support|publish|backup|deletion|process)\/[0-9a-f-]{36}$/i.test(path)
+  const readsAction = method === 'GET' && /^actions\/(inbox|evidence|replies)\/[0-9a-f-]{36}$/i.test(path)
+  const readsSync = method === 'GET' && /^sync\/(full|account|credential|consent|policy|policy_acceptance|pilot_area|staff_role_assignment|category|setting|backup_run|account_deletion_request|photo|request_reply|review|moderation_action|account_block)$/.test(path)
+  const photo = ['GET', 'POST'].includes(method) && /^offers\/[0-9a-f-]{36}\/photo$/i.test(path)
+  const pushesCommands = method === 'POST' && /^sync\/(account|consent|policy|policy_acceptance|pilot_area|staff_role_assignment|category|setting|backup_run|account_deletion_request|request_reply|conversation|message|exchange|exchange_confirmation|review|report|moderation_action|account_block)$/.test(path)
+  const routeAllowed = pushesCommands || photo || operates || readsAction || readsSync || allowedRoutes[path]?.includes(method) || acceptsPolicy || readsReviews ||
+    submitsReview || renewsOffer || linksOffer || sendsMessage || opensConversation ||
+    marksMessageRead || changesExchange
+  if (!apiBase || !routeAllowed) {
     return sendRedirect(event, '/', 302)
   }
 
