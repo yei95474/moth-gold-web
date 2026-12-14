@@ -3,6 +3,7 @@ import { getRouterParam, readRawBody, sendRedirect, setResponseHeaders, setRespo
 const allowedRoutes: Record<string, string[]> = {
   'health': ['GET'],
   'offers': ['GET'],
+  'categories': ['GET'],
   'requests': ['GET'],
   'offers/batch': ['POST'],
   'requests/batch': ['POST'],
@@ -42,6 +43,7 @@ export default defineEventHandler(async (event) => {
   const acceptsPolicy = method === 'POST' && /^policies\/[0-9a-f-]{36}\/accept$/i.test(path)
   const readsReviews = method === 'GET' && /^members\/[0-9a-f-]{36}\/reviews$/i.test(path)
   const submitsReview = method === 'POST' && /^exchanges\/[0-9a-f-]{36}\/review$/i.test(path)
+  const readsOffer = method === 'GET' && /^offers\/[0-9a-f-]{36}$/i.test(path)
   const renewsOffer = method === 'POST' && /^offers\/[0-9a-f-]{36}\/renew$/i.test(path)
   const linksOffer = method === 'POST' && /^requests\/[0-9a-f-]{36}\/replies$/i.test(path)
   const sendsMessage = method === 'POST' && /^conversations\/[0-9a-f-]{36}\/messages$/i.test(path)
@@ -56,7 +58,7 @@ export default defineEventHandler(async (event) => {
   const readsSync = method === 'GET' && /^sync\/(full|account|credential|consent|policy|policy_acceptance|pilot_area|staff_role_assignment|category|setting|backup_run|account_deletion_request|photo|request_reply|review|moderation_action|account_block)$/.test(path)
   const photo = ['GET', 'POST'].includes(method) && /^offers\/[0-9a-f-]{36}\/photo$/i.test(path)
   const pushesCommands = method === 'POST' && /^sync\/(account|consent|policy|policy_acceptance|pilot_area|staff_role_assignment|category|setting|backup_run|account_deletion_request|request_reply|conversation|message|exchange|exchange_confirmation|review|report|moderation_action|account_block)$/.test(path)
-  const routeAllowed = pushesCommands || photo || operates || readsAction || readsSync || allowedRoutes[path]?.includes(method) || acceptsPolicy || readsReviews ||
+  const routeAllowed = readsOffer || pushesCommands || photo || operates || readsAction || readsSync || allowedRoutes[path]?.includes(method) || acceptsPolicy || readsReviews ||
     submitsReview || renewsOffer || linksOffer || sendsMessage || opensConversation ||
     marksMessageRead || changesExchange
   if (!apiBase || !routeAllowed) {
