@@ -38,6 +38,9 @@ export default defineNuxtConfig({
     '/contributor': { headers: { 'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' } },
   },
   runtimeConfig: {
+    MOTH_GOLD_WEB_PROXY_KEY: '',
+    MOTH_GOLD_API_PROXY_KEY: '',
+    MOTH_GOLD_API_BASE: '',
     CODE_NAME_WEB_PROXY_KEY: '',
     CODE_NAME_API_PROXY_KEY: '',
     CODE_NAME_API_BASE: 'http://127.0.0.1:5000',

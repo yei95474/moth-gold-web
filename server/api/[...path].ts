@@ -35,7 +35,7 @@ function unavailable() {
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
-  const apiBase = process.env.CODE_NAME_API_BASE ?? config.CODE_NAME_API_BASE
+  const apiBase = process.env.MOTH_GOLD_API_BASE ?? process.env.CODE_NAME_API_BASE ?? config.MOTH_GOLD_API_BASE ?? config.CODE_NAME_API_BASE
   const webProxyKey = process.env.MOTH_GOLD_WEB_PROXY_KEY ?? process.env.CODE_NAME_WEB_PROXY_KEY ?? config.CODE_NAME_WEB_PROXY_KEY
   const apiProxyKey = process.env.MOTH_GOLD_API_PROXY_KEY ?? process.env.CODE_NAME_API_PROXY_KEY ?? config.CODE_NAME_API_PROXY_KEY
   const path = getRouterParam(event, 'path') || ''
